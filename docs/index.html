@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KeshavSoft JSON Renderers — Architecture &amp; Story</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-semibold" href="./index.html">json-renderers-docs</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link active" href="./index.html">Overview</a>
+                <a class="nav-link" href="./build-simple.html">1. Build Simple</a>
+                <a class="nav-link" href="./run-instructions.html">2. Run Instructions</a>
+                <a class="nav-link" href="./run-instructions-steps.html">3. Steps</a>
+                <a class="nav-link" href="./declarative-contracts.html">4. Declarative</a>
+                <a class="nav-link" href="./compilers.html">5. Compilers</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        <header class="mb-4">
+            <h1 class="h2 fw-bold">From Simple Call to DOM or HTML</h1>
+            <p class="text-muted mb-0">A single map of every KeshavSoft renderer repository, what it owns, and where to make changes without breaking your head.</p>
+        </header>
+
+        <section class="card shadow-sm mb-4">
+            <div class="card-header bg-white fw-semibold">
+                <i class="bi bi-compass me-1"></i> Quick Lookup: Which Repo Should I Open?
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>What I want to change</th>
+                            <th>Open this repo</th>
+                            <th>Exact file / key</th>
+                            <th>Propagation order</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Nav item classes (<code>&lt;li&gt;</code>, <code>&lt;a&gt;</code>, mobile icon alignment)</td>
+                            <td><code>declarative-spec</code></td>
+                            <td><code>buildHeaderNavItemTemplateResponsive</code></td>
+                            <td><code>declarative-spec</code> → <code>steps</code> → <code>run-instructions</code></td>
+                        </tr>
+                        <tr>
+                            <td>Outer navbar wrapper (<code>&lt;nav&gt;</code>, <code>.navbar-collapse</code>, <code>&lt;ul&gt;</code>)</td>
+                            <td><code>declarative-spec-base</code></td>
+                            <td><code>headerBaseResponsive</code></td>
+                            <td><code>declarative-spec-base</code> → <code>run-instructions</code></td>
+                        </tr>
+                        <tr>
+                            <td>Which base spec + which instructions run for a component</td>
+                            <td><code>declarative-definitions</code></td>
+                            <td><code>menu.bs5Responsive</code>, <code>table.simple</code></td>
+                            <td><code>declarative-definitions</code> → <code>run-instructions</code></td>
+                        </tr>
+                        <tr>
+                            <td>JSONPath target or insertion action (<code>push</code> / <code>unshift</code>)</td>
+                            <td><code>declarative-instructions-single</code> / <code>-multi</code></td>
+                            <td><code>buildHeaderNavItemTemplateResponsive</code></td>
+                            <td><code>instructions-*</code> → <code>steps</code> → <code>run-instructions</code></td>
+                        </tr>
+                        <tr>
+                            <td>Browser entrypoint (<code>window.ks.jsonRenderers.build.simple</code>)</td>
+                            <td><code>json-renderers-build-simple</code></td>
+                            <td><code>src/v5/index.js</code></td>
+                            <td>Rebuild <code>docs/dist/</code> in <code>build-simple</code></td>
+                        </tr>
+                        <tr>
+                            <td>Live DOM mounting vs. static HTML string output</td>
+                            <td><code>keshavsoft-json-to-dom</code> / <code>json-to-html-zero</code></td>
+                            <td><code>appendToDom</code> / <code>returnString</code></td>
+                            <td>Independent final compilers</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="row g-3">
+            <div class="col-md-6 col-lg-4">
+                <a href="./build-simple.html" class="card text-decoration-none text-dark h-100 shadow-sm border-primary">
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-2">Stage 1</span>
+                        <h2 class="h5">json-renderers-build-simple</h2>
+                        <p class="small text-muted mb-0">Public browser &amp; Node entry point. Calls <code>run-instructions</code> and mounts the final spec to DOM.</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <a href="./run-instructions.html" class="card text-decoration-none text-dark h-100 shadow-sm">
+                    <div class="card-body">
+                        <span class="badge bg-secondary mb-2">Stage 2</span>
+                        <h2 class="h5">json-renderers-run-instructions</h2>
+                        <p class="small text-muted mb-0">Looks up the recipe in <code>declarative-definitions</code>, clones <code>declarative-spec-base</code>, and runs steps.</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <a href="./run-instructions-steps.html" class="card text-decoration-none text-dark h-100 shadow-sm">
+                    <div class="card-body">
+                        <span class="badge bg-secondary mb-2">Stage 3</span>
+                        <h2 class="h5">json-renderers-run-instructions-steps</h2>
+                        <p class="small text-muted mb-0">Executes <code>single</code> and <code>multi</code> JSONPath mutations using templates from <code>declarative-spec</code>.</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-6">
+                <a href="./declarative-contracts.html" class="card text-decoration-none text-dark h-100 shadow-sm border-warning">
+                    <div class="card-body">
+                        <span class="badge bg-warning text-dark mb-2">Stage 4 · Pure JSON Contracts</span>
+                        <h2 class="h5">The 5 Declarative Repos</h2>
+                        <p class="small text-muted mb-0"><code>declarative-definitions</code>, <code>declarative-spec-base</code>, <code>declarative-spec</code>, <code>declarative-instructions-single</code>, <code>declarative-instructions-multi</code>.</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-6">
+                <a href="./compilers.html" class="card text-decoration-none text-dark h-100 shadow-sm border-success">
+                    <div class="card-body">
+                        <span class="badge bg-success mb-2">Stage 5 · Final Output</span>
+                        <h2 class="h5">DOM vs. Static HTML5 String</h2>
+                        <p class="small text-muted mb-0"><code>@keshavsoft/json-to-dom</code> (live browser DOM) and <code>json-to-html-zero</code> (zero-DOM HTML string).</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
